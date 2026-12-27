@@ -1,0 +1,423 @@
+:root {
+  /* Tier 1 — Primitives (exact live https://lusion.co tokens) */
+  --prim-color-off-white: #f0f1fa;
+  --prim-color-white: #ffffff;
+  --prim-color-dark-white: #e4e6ef;
+  --prim-color-black: #000000;
+  --prim-color-ink: #0d0e13;
+  --prim-color-stage: #14151b;
+  --prim-color-grey-blue: #2b2e3a;
+  --prim-color-hero-stage: #555a66;
+  --prim-color-void: #0a0b14;
+  --prim-color-blue: #1a2ffb;
+  --prim-color-dark-blue: #071bdf;
+  --prim-color-header-blue: #0016ec;
+  --prim-color-blue-sky: #4a66ff;
+  --prim-color-cyan: #36c2ff;
+  --prim-color-magenta: #ff2a9d;
+  --prim-color-lime: #c1ff00;
+  --prim-color-footer-nav: #121416;
+  --prim-color-nav-track: #34393f;
+
+  --prim-radius-menu: 10px;
+  --prim-radius-sm: 12px;
+  --prim-radius-card: 15px;
+  --prim-radius-input: 16.2px;
+  --prim-radius-lg: 20px;
+  --prim-radius-pill: 9999px;
+
+  --prim-ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --prim-ease-sweep: cubic-bezier(0.76, 0, 0.24, 1);
+  --prim-ease-hover: cubic-bezier(0.35, 0, 0, 1);
+
+  /* Tier 2 — Semantic layout tokens (exact live CSS math) */
+  --base-padding-x: max(5vw, 40px);
+  --base-padding-y: clamp(30px, 4vw, 50px);
+  --grid-gap: 2vw;
+  --grid-space: calc((100% - 11 * var(--grid-gap)) / 12);
+  --cross-size: clamp(0.875rem, 1vw, 2rem);
+  --global-border-radius: 20px;
+
+  --sem-bg-canvas: var(--prim-color-off-white);
+  --sem-bg-elevated: var(--prim-color-dark-white);
+  --sem-bg-cta-dark: var(--prim-color-grey-blue);
+  --sem-bg-cta-hover: var(--prim-color-header-blue);
+  --sem-bg-preloader: var(--prim-color-black);
+  --sem-bg-media-fallback: var(--prim-color-void);
+
+  --sem-ink-primary: var(--prim-color-black);
+  --sem-ink-inverse: var(--prim-color-white);
+  --sem-accent-primary: var(--prim-color-blue);
+
+  /* Legacy aliases kept for any shared atoms */
+  --sem-pad-x: var(--base-padding-x);
+  --sem-header-height: calc(var(--base-padding-y) * 2 + 44.8px);
+  --comp-showreel-radius: var(--global-border-radius);
+  --comp-showreel-gap: var(--cross-size);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --base-padding-x: 20px;
+    --base-padding-y: 22px;
+    --grid-gap: 12px;
+    --global-border-radius: 16px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--sem-bg-canvas);
+  color: var(--sem-ink-primary);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--sem-bg-canvas);
+  color: var(--sem-ink-primary);
+  font-family: var(--font-dm-sans), "Helvetica Neue", Arial, sans-serif;
+  overflow-x: clip;
+}
+
+/* Signature Lusion dual-line rolling text swap */
+.rolling-text {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.15;
+  height: 1.15em;
+}
+
+.rolling-text__track {
+  display: flex;
+  flex-direction: column;
+  transform: translate3d(0, 0, 0);
+  transition: transform 380ms var(--prim-ease-hover);
+}
+
+.group:hover .rolling-text__track,
+.group:focus-visible .rolling-text__track,
+button[data-open="true"] .rolling-text__track {
+  transform: translate3d(0, -50%, 0);
+}
+
+.rolling-text__line {
+  display: block;
+  height: 1.15em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+/* Audio equalizer morph bars */
+@keyframes audioWave {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.audio-bar {
+  transform-origin: center center;
+  animation: audioWave 720ms var(--prim-ease-hover) infinite;
+}
+
+/* Blue line underline sweep (for menu overlay links) */
+.blue-line-sweep {
+  display: inline;
+  background-image: linear-gradient(
+    90deg,
+    var(--prim-color-blue),
+    var(--prim-color-blue-sky)
+  );
+  background-repeat: no-repeat;
+  background-position: right 100%;
+  background-size: 0% 2px;
+  padding-bottom: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 300ms var(--prim-ease-sweep), color 240ms ease;
+}
+
+.blue-line-sweep:hover,
+.blue-line-sweep:focus-visible,
+.blue-line-sweep[data-active="true"] {
+  background-position: left 100%;
+  background-size: 100% 2px;
+}
+
+/* Exact live Lusion "OUR APPROACH" pill hover */
+.lusion-approach-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 1em;
+  height: 3.375em;
+  width: fit-content;
+  padding: 1em 1.5em 1em 1.625em;
+  border-radius: 5.3125em;
+  background: #ffffff;
+  color: #000000;
+  font-size: clamp(0.875rem, 1vw, 1.15rem);
+  font-weight: 500;
+  text-transform: uppercase;
+  overflow: hidden;
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.04), 0 2px 4px rgba(0, 0, 0, 0.04);
+  transition: background-color 0.45s cubic-bezier(0.35, 0, 0, 1) 0.2s,
+    color 0.35s cubic-bezier(0.35, 0, 0, 1);
+  cursor: pointer;
+}
+
+.lusion-approach-cta__dot {
+  position: relative;
+  z-index: 1;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 9999px;
+  background: #000000;
+  transition: transform 0.45s cubic-bezier(0.35, 0, 0, 1),
+    background-color 0.25s cubic-bezier(0.35, 0, 0, 1);
+}
+
+.lusion-approach-cta__text {
+  position: relative;
+  z-index: 2;
+  white-space: nowrap;
+  transition: transform 0.4s cubic-bezier(0.35, 0, 0, 1),
+    color 0.3s cubic-bezier(0.35, 0, 0, 1);
+}
+
+.lusion-approach-cta__arrow {
+  position: absolute;
+  right: 1.15em;
+  z-index: 2;
+  width: 1.15em;
+  height: 1.15em;
+  transform: translate3d(3em, 0, 0);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0, 1);
+}
+
+.lusion-approach-cta:hover,
+.lusion-approach-cta:focus-visible {
+  background: var(--prim-color-blue);
+  color: #ffffff;
+}
+
+.lusion-approach-cta:hover .lusion-approach-cta__dot,
+.lusion-approach-cta:focus-visible .lusion-approach-cta__dot {
+  background: var(--prim-color-blue);
+  transform: translate3d(3em, 0, 0) scale(48);
+}
+
+.lusion-approach-cta:hover .lusion-approach-cta__text,
+.lusion-approach-cta:focus-visible .lusion-approach-cta__text {
+  transform: translate3d(-1.1em, 0, 0);
+}
+
+.lusion-approach-cta:hover .lusion-approach-cta__arrow,
+.lusion-approach-cta:focus-visible .lusion-approach-cta__arrow {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Showreel PLAY [pill] REEL exact bottom-up #1A2FFB wipe */
+.play-pill-sweep {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.1, 1);
+}
+
+.play-pill-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--prim-color-blue);
+  transform: scale3d(1, 0, 1);
+  transform-origin: bottom center;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.1, 1);
+  z-index: 0;
+}
+
+.play-reel-trigger:hover .play-pill-sweep::before,
+.play-reel-trigger:focus-visible .play-pill-sweep::before {
+  transform: scale3d(1, 1, 1);
+}
+
+.play-reel-trigger:hover .play-pill-triangle,
+.play-reel-trigger:focus-visible .play-pill-triangle {
+  fill: #ffffff;
+}
+
+/* Floating Menu Card navigation link: dual-line roll + right arrow reveal */
+.menu-card-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: var(--prim-color-black);
+  transition: color 240ms var(--prim-ease-hover);
+}
+
+.menu-card-link__roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  height: 1.08em;
+  line-height: 1.08;
+}
+
+.menu-card-link__track {
+  display: flex;
+  flex-direction: column;
+  transform: translate3d(0, 0, 0);
+  transition: transform 360ms var(--prim-ease-hover);
+}
+
+.menu-card-link__line {
+  display: block;
+  height: 1.08em;
+  line-height: 1.08;
+  white-space: nowrap;
+}
+
+.menu-card-link__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate3d(-0.5em, 0, 0);
+  transition: transform 340ms var(--prim-ease-hover),
+    opacity 260ms var(--prim-ease-hover);
+}
+
+.menu-card-link:hover .menu-card-link__track,
+.menu-card-link:focus-visible .menu-card-link__track {
+  transform: translate3d(0, -50%, 0);
+}
+
+.menu-card-link:hover .menu-card-link__arrow,
+.menu-card-link:focus-visible .menu-card-link__arrow {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Featured Project Card sliding arrow & title offset */
+.project-card-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate3d(-1.1em, 0, 0);
+  transition: transform 380ms var(--prim-ease-hover),
+    opacity 280ms var(--prim-ease-hover);
+  will-change: transform, opacity;
+}
+
+.project-card-title {
+  display: inline-block;
+  transform: translate3d(0, 0, 0);
+  transition: transform 380ms var(--prim-ease-hover);
+  will-change: transform;
+}
+
+.group:hover .project-card-arrow,
+.group:focus-visible .project-card-arrow,
+.project-card:hover .project-card-arrow,
+.project-card:focus-visible .project-card-arrow {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.group:hover .project-card-title,
+.group:focus-visible .project-card-title,
+.project-card:hover .project-card-title,
+.project-card:focus-visible .project-card-title {
+  transform: translate3d(1.35em, 0, 0);
+}
+
+/* End CTA segmented underline bar accent on hover */
+.lusion-end-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.lusion-end-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.08em;
+  height: clamp(3px, 0.45vw, 7px);
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    var(--prim-color-blue) 0%,
+    var(--prim-color-cyan) 52%,
+    var(--prim-color-white) 100%
+  );
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 420ms var(--prim-ease-sweep);
+}
+
+.group:hover .lusion-end-underline::after,
+.group:focus-visible .lusion-end-underline::after,
+.lusion-end-underline:hover::after,
+.lusion-end-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audio-bar {
+    animation: none;
+    transform: scaleY(0.75);
+  }
+  .rolling-text__track,
+  .blue-line-sweep,
+  .lusion-approach-cta,
+  .lusion-approach-cta__dot,
+  .lusion-approach-cta__text,
+  .lusion-approach-cta__arrow,
+  .play-pill-sweep,
+  .play-pill-sweep::before,
+  .menu-card-link,
+  .menu-card-link__track,
+  .menu-card-link__arrow,
+  .project-card-arrow,
+  .project-card-title,
+  .lusion-end-underline::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Clean subtle scrollbar matching live Lusion */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--prim-color-blue);
+}

@@ -163,7 +163,7 @@ export function GoalTunnelCanvas({
         powerPreference: "high-performance",
       });
     } catch {
-      setWebglFallback(true);
+      queueMicrotask(() => setWebglFallback(true));
       return;
     }
 

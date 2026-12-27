@@ -29,7 +29,7 @@ export function GoalTunnelSection({
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    setReducedMotion(prefersReduced);
+    queueMicrotask(() => setReducedMotion(prefersReduced));
 
     const section = sectionRef.current;
     const ribbonPath = ribbonPathRef.current;

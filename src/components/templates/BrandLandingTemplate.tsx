@@ -10,6 +10,7 @@ import { MenuOverlay } from "@/components/organisms/MenuOverlay";
 import { HeroSection } from "@/components/organisms/HeroSection";
 import { ShowreelSection } from "@/components/organisms/ShowreelSection";
 import { ShowreelModal } from "@/components/organisms/ShowreelModal";
+import type { HomeSectionTarget } from "@/types/home";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -298,7 +299,7 @@ export function BrandLandingTemplate() {
     else lenis.start();
   }, [menuOpen, modalOpen]);
 
-  const scrollToTarget = useCallback((target: "top" | "showreel") => {
+  const scrollToTarget = useCallback((target: HomeSectionTarget) => {
     const lenis = lenisRef.current;
     const selector = target === "top" ? "#top" : "#reel-stage";
     if (lenis) lenis.scrollTo(selector, { duration: 1.15 });
@@ -336,7 +337,7 @@ export function BrandLandingTemplate() {
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
         onNavigate={scrollToTarget}
-        onOpenReelModal={() => setModalOpen(true)}
+        onOpenContactModal={() => setModalOpen(true)}
       />
 
       <main className="relative z-10 w-full">
@@ -346,6 +347,7 @@ export function BrandLandingTemplate() {
         />
         <ShowreelSection
           onOpenModal={() => setModalOpen(true)}
+          onApproachClick={() => setModalOpen(true)}
           ribbonPathRef={ribbonPathRef}
         />
       </main>

@@ -166,7 +166,7 @@ export function MenuOverlay({
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={open ? 0 : -1}
-          aria-label="Visit Lusion Labs in a new tab"
+          aria-label="Visit CNOIT Labs in a new tab"
           className="group flex items-center justify-between rounded-[var(--prim-radius-menu,10px)] bg-black px-[24px] py-[20px] text-white shadow-[0_16px_44px_rgba(0,0,0,0.16)] transition-colors duration-250 hover:bg-[#14151B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A2FFB]"
         >
           <span className="flex items-center gap-4">

@@ -117,22 +117,6 @@ button[data-open="true"] .rolling-text__track {
   white-space: nowrap;
 }
 
-/* Audio equalizer morph bars */
-@keyframes audioWave {
-  0%,
-  100% {
-    transform: scaleY(0.28);
-  }
-  50% {
-    transform: scaleY(1);
-  }
-}
-
-.audio-bar {
-  transform-origin: center center;
-  animation: audioWave 720ms var(--prim-ease-hover) infinite;
-}
-
 /* Blue line underline sweep (for menu overlay links) */
 .blue-line-sweep {
   display: inline;

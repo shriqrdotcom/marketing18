@@ -1,23 +1,18 @@
 "use client";
 
 import React from "react";
-import { AudioToggleButton } from "@/components/atoms/AudioToggleButton";
 import { PillButton } from "@/components/atoms/PillButton";
 import { HOME_COPY } from "@/data/homeContent";
 
 export interface HeaderActionsProps {
-  audioActive: boolean;
   menuOpen: boolean;
-  onAudioToggle: () => void;
   onTalkClick: () => void;
   onMenuToggle: () => void;
   className?: string;
 }
 
 export function HeaderActions({
-  audioActive,
   menuOpen,
-  onAudioToggle,
   onTalkClick,
   onMenuToggle,
   className = "",
@@ -26,7 +21,6 @@ export function HeaderActions({
     <div
       className={`pointer-events-auto flex items-center gap-[10px] sm:gap-[12px] ${className}`.trim()}
     >
-      <AudioToggleButton active={audioActive} onToggle={onAudioToggle} />
       <PillButton
         label={HOME_COPY.header.letsTalk}
         hoverLabel={HOME_COPY.header.letsTalk}

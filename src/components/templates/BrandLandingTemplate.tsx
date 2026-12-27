@@ -13,22 +13,13 @@ import { ShowreelModal } from "@/components/organisms/ShowreelModal";
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface AmbientAudioEngine {
-  ctx: AudioContext;
-  gain: GainNode;
-  oscA: OscillatorNode;
-  oscB: OscillatorNode;
-}
-
 export function BrandLandingTemplate() {
   const rootRef = useRef<HTMLDivElement>(null);
   const lenisRef = useRef<Lenis | null>(null);
-  const audioRef = useRef<AmbientAudioEngine | null>(null);
   const ribbonPathRef = useRef<SVGPathElement | null>(null);
 
   const [revealed, setRevealed] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [audioActive, setAudioActive] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
 
   const handlePreloaderComplete = useCallback(() => {
@@ -307,61 +298,6 @@ export function BrandLandingTemplate() {
     else lenis.start();
   }, [menuOpen, modalOpen]);
 
-  useEffect(() => {
-    return () => {
-      if (audioRef.current) {
-        try {
-          audioRef.current.oscA.stop();
-          audioRef.current.oscB.stop();
-          void audioRef.current.ctx.close();
-        } catch {}
-        audioRef.current = null;
-      }
-    };
-  }, []);
-
-  const handleAudioToggle = useCallback(() => {
-    if (!audioRef.current) {
-      const AudioCtor = window.AudioContext;
-      if (!AudioCtor) return;
-      const ctx = new AudioCtor();
-      const gain = ctx.createGain();
-      gain.gain.value = 0.0001;
-
-      const oscA = ctx.createOscillator();
-      oscA.type = "sine";
-      oscA.frequency.value = 110;
-
-      const oscB = ctx.createOscillator();
-      oscB.type = "triangle";
-      oscB.frequency.value = 164.81;
-
-      const filter = ctx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.value = 340;
-
-      oscA.connect(filter);
-      oscB.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
-
-      oscA.start();
-      oscB.start();
-      audioRef.current = { ctx, gain, oscA, oscB };
-    }
-
-    const engine = audioRef.current;
-    if (engine.ctx.state === "suspended") void engine.ctx.resume();
-
-    setAudioActive((prev) => {
-      const next = !prev;
-      const now = engine.ctx.currentTime;
-      engine.gain.gain.cancelScheduledValues(now);
-      engine.gain.gain.setTargetAtTime(next ? 0.045 : 0.0001, now, 0.18);
-      return next;
-    });
-  }, []);
-
   const scrollToTarget = useCallback((target: "top" | "showreel") => {
     const lenis = lenisRef.current;
     const selector = target === "top" ? "#top" : "#reel-stage";
@@ -386,11 +322,9 @@ export function BrandLandingTemplate() {
       <Preloader onComplete={handlePreloaderComplete} />
 
       <SiteHeader
-        audioActive={audioActive}
         menuOpen={menuOpen}
         revealed={revealed}
         onBrandClick={handleBrandClick}
-        onAudioToggle={handleAudioToggle}
         onTalkClick={() => {
           setMenuOpen(false);
           setModalOpen(true);

@@ -12,7 +12,7 @@ export const HOME_COPY = {
     close: "CLOSE",
     mobileTalk: "Let's talk",
     labsLabel: "LABS",
-    labsHref: "https://labs.lusion.co/",
+    labsHref: "https://labs.cnoit.co/",
   },
   hero: {
     lines: [
@@ -79,9 +79,9 @@ export const MENU_NAV_ITEMS: ReadonlyArray<MenuNavItem> = [
 ];
 
 export const SOCIAL_LINKS: ReadonlyArray<SocialLink> = [
-  { label: "Twitter / X", href: "https://twitter.com/lusionltd/" },
-  { label: "Instagram", href: "https://www.instagram.com/lusionltd/" },
-  { label: "Linkedin", href: "https://www.linkedin.com/company/lusionltd/" },
+  { label: "Twitter / X", href: "https://twitter.com/cnoit/" },
+  { label: "Instagram", href: "https://www.instagram.com/cnoit/" },
+  { label: "Linkedin", href: "https://www.linkedin.com/company/cnoit/" },
 ];
 
 export const FOOTER_INFO: FooterInfo = {
@@ -93,13 +93,13 @@ export const FOOTER_INFO: FooterInfo = {
   ],
   addressHref: "https://goo.gl/maps/x9evc1NxZocjrM947",
   generalEnquiriesLabel: "General enquires",
-  generalEnquiriesEmail: "hello@lusion.co",
+  generalEnquiriesEmail: "hello@cnoit.co",
   newBusinessLabel: "New business",
-  newBusinessEmail: "business@lusion.co",
-  copyright: "©2026 LUSION Creative Studio",
-  rndLabel: "R&D: labs.lusion.co",
-  rndHref: "https://labs.lusion.co",
-  builtBy: "Built by Lusion with ❤️",
+  newBusinessEmail: "business@cnoit.co",
+  copyright: "©2026 CNOIT Creative Studio",
+  rndLabel: "R&D: labs.cnoit.co",
+  rndHref: "https://labs.cnoit.co",
+  builtBy: "Built by CNOIT with ❤️",
 };
 
 export const FEATURED_PROJECTS: ReadonlyArray<FeaturedProject> = [

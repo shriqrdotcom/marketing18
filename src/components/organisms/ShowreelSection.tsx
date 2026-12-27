@@ -213,7 +213,7 @@ export function ShowreelSection({
                 loop
                 playsInline
                 preload="auto"
-                aria-label="Lusion 3D visual storytelling showreel preview"
+                aria-label="CNOIT 3D visual storytelling showreel preview"
                 className="h-full w-full object-cover"
               />
 

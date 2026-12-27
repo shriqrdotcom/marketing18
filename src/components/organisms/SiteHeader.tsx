@@ -6,25 +6,21 @@ import { ScrollProgressRail } from "@/components/atoms/ScrollProgressRail";
 import { HeaderActions } from "@/components/molecules/HeaderActions";
 
 export interface SiteHeaderProps {
-  audioActive: boolean;
   menuOpen: boolean;
   revealed: boolean;
   scrollProgress?: number;
   darkZone?: boolean;
   onBrandClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
-  onAudioToggle: () => void;
   onTalkClick: () => void;
   onMenuToggle: () => void;
 }
 
 export function SiteHeader({
-  audioActive,
   menuOpen,
   revealed,
   scrollProgress = 0,
   darkZone = false,
   onBrandClick,
-  onAudioToggle,
   onTalkClick,
   onMenuToggle,
 }: SiteHeaderProps) {
@@ -37,7 +33,7 @@ export function SiteHeader({
         dark (#000000, #121416) sections alike.
       */}
       <BrandWordmark
-        label="LUSION"
+        label="CNOIT"
         href="#top"
         exclusion
         onClick={onBrandClick}
@@ -63,9 +59,7 @@ export function SiteHeader({
         }
       >
         <HeaderActions
-          audioActive={audioActive}
           menuOpen={menuOpen}
-          onAudioToggle={onAudioToggle}
           onTalkClick={onTalkClick}
           onMenuToggle={onMenuToggle}
         />

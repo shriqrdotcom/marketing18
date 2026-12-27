@@ -98,7 +98,7 @@ export function ShowreelModal({ open, onClose }: ShowreelModalProps) {
           <div className="flex items-center gap-3">
             <span className="h-[6px] w-[6px] rounded-full bg-[#1D3EFF]" />
             <span className="text-[12px] font-semibold uppercase tracking-[0.08em]">
-              LUSION — SHOWREEL
+              CNOIT — SHOWREEL
             </span>
           </div>
           <button
